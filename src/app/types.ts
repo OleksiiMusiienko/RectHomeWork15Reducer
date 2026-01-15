@@ -5,10 +5,12 @@ export interface Club {
   country: string,
   founded: number
 }
+export type SortParam = 'name' | 'country' | 'city';  
 
 export interface Filter {
   country: string,
-  city: string
+  city: string,
+  sortBy: SortParam
 }
 
 // Action - это discriminated union type (размеченное объединение типов)
@@ -22,3 +24,4 @@ export type Action =
   | { type: 'UPDATE_CLUB'; payload: Club }
   | { type: 'DELETE_CLUB'; payload: string }
   | { type: 'LOAD_CLUBS'; payload: Club[] }
+  | { type: 'SET_FILTER'; payload: Partial<Filter> };

@@ -18,6 +18,14 @@ export function FilterClubs({ filter, onFilterChange }: Props) {
         value={filter.city}
         onChange={e => onFilterChange({ ...filter, city: e.target.value })}
       />
+      <select 
+        value={filter.sortBy} 
+        onChange={e => onFilterChange({ ...filter, sortBy: e.target.value as any })}
+      >
+        <option value="name">По названию</option>
+        <option value="country">По стране</option>
+        <option value="city">По городу</option>
+      </select>
     </div>
   );
 }

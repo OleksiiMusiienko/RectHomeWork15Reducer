@@ -1,21 +1,39 @@
-import { Club, Action } from './types';
+import { Club, Action, Filter } from './types';
 
-// reducer — это функция, которая описывает как должно 
-// изменяться состояние в ответ на некоторое действие.
-//состояние имютабельное
-export function clubsReducer(state: Club[], action: Action): Club[] {
+// Описываем структуру нашего комплексного состояния
+export interface ReducerState {
+  allClubs: Club[];
+  filter: Filter;
+}
+
+export function clubsReducer(state: ReducerState, action: Action): ReducerState {
   switch (action.type) {
     case 'ADD_CLUB':
-      return [...state, action.payload];  //...спред оператор как в джава скрипте
-    //сперд создает новую колекцию и добавляет туда еще один клуб
+      return { ...state, allClubs: [...state.allClubs, action.payload] };
+
     case 'UPDATE_CLUB':
-      return state.map(c => c.id === action.payload.id ? action.payload : c);
+      return {
+        ...state,
+        allClubs: state.allClubs.map(c => c.id === action.payload.id ? action.payload : c)
+      };
+
     case 'DELETE_CLUB':
-      return state.filter(c => c.id !== action.payload);
+      return {
+        ...state,
+        allClubs: state.allClubs.filter(c => c.id !== action.payload)
+      };
+
     case 'LOAD_CLUBS':
-      return action.payload;
+      return { ...state, allClubs: action.payload };
+
+    // Новое действие для фильтрации
+    case 'SET_FILTER':
+      return {
+        ...state,
+        filter: { ...state.filter, ...action.payload }
+      };
+
     default:
       return state;
   }
 }
-
